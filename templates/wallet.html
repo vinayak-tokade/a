@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}SkillSwap — Credit Wallet{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-row">
+      <div>
+        <span class="eyebrow-tag">Module B</span>
+        <h1>Credit Wallet &amp; Ledger</h1>
+        <p class="section-subtitle">Every credit movement is recorded in SQLite so your balance always reconciles with the transaction ledger.</p>
+      </div>
+      <div class="status-badge" id="reconcile-badge">Checking reconciliation...</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stats-grid" style="margin-bottom: 28px;">
+      <article class="stat-card">
+        <div>
+          <div class="stat-value" id="wallet-balance">0</div>
+          <div class="stat-label">Current Balance</div>
+        </div>
+      </article>
+      <article class="stat-card">
+        <div>
+          <div class="stat-value" id="wallet-earned">0</div>
+          <div class="stat-label">Earned (Teaching)</div>
+        </div>
+      </article>
+      <article class="stat-card">
+        <div>
+          <div class="stat-value" id="wallet-spent">0</div>
+          <div class="stat-label">Spent (Bookings)</div>
+        </div>
+      </article>
+      <article class="stat-card">
+        <div>
+          <div class="stat-value" id="wallet-refunded">0</div>
+          <div class="stat-label">Refunded Credits</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-header">
+        <div>
+          <h2>Transaction History</h2>
+          <p class="section-subtitle">Immutable ledger records for <strong id="wallet-member-name">{{ current_member.name }}</strong></p>
+        </div>
+        <a href="{{ url_for('marketplace') }}" class="btn btn-primary btn-sm">Spend Credits</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Transaction ID</th>
+              <th>Date &amp; Time (UTC)</th>
+              <th>Type</th>
+              <th>Booking ID</th>
+              <th>Description</th>
+              <th style="text-align: right;">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="wallet-txn-body">
+            <tr><td colspan="6" class="table-empty">Loading transactions...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/wallet.js') }}"></script>
+{% endblock %}

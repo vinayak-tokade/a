@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}SkillSwap — My Sessions{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-row">
+      <div>
+        <span class="eyebrow-tag">Module D</span>
+        <h1>My Sessions</h1>
+        <p class="section-subtitle">Manage booked sessions, view two-hour cancellation refund previews, and rate completed mentors.</p>
+      </div>
+      <a href="{{ url_for('marketplace') }}" class="btn btn-primary btn-sm">+ Book New Session</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="info-banner">
+      <strong>Two-Hour Cancellation Rule:</strong> Cancelling at least 2 hours before start gives a <strong>100% refund</strong>. Cancelling under 2 hours before start gives a <strong>50% refund rounded down</strong> (remainder held by Platform Escrow).
+    </div>
+
+    <div id="sessions-loading" class="loading-box">Loading your sessions...</div>
+    <div id="sessions-list" class="sessions-stack hidden"></div>
+
+    <div id="sessions-empty" class="empty-box hidden">
+      <h3>No sessions booked yet</h3>
+      <p>Browse the Skill Marketplace to book your first peer session.</p>
+      <a href="{{ url_for('marketplace') }}" class="btn btn-primary btn-sm">Explore Marketplace</a>
+    </div>
+  </div>
+</section>
+
+<!-- Rate Session Modal -->
+<div class="modal-backdrop hidden" id="rate-modal" role="dialog" aria-modal="true" aria-labelledby="rate-modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="rate-modal-title">Rate Completed Session</h3>
+      <button class="icon-btn" id="close-rate-modal" type="button" aria-label="Close rating modal">✕</button>
+    </div>
+    <form id="rate-form" class="modal-form">
+      <input type="hidden" id="rate-booking-id" />
+      <p id="rate-session-label" class="section-subtitle" style="margin: 0;"></p>
+
+      <div>
+        <span class="field-label">Select Star Rating (1 to 5)</span>
+        <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Rating from 1 to 5 stars">
+          <button type="button" class="star-btn" data-score="1" aria-label="1 star">★</button>
+          <button type="button" class="star-btn" data-score="2" aria-label="2 stars">★</button>
+          <button type="button" class="star-btn" data-score="3" aria-label="3 stars">★</button>
+          <button type="button" class="star-btn" data-score="4" aria-label="4 stars">★</button>
+          <button type="button" class="star-btn" data-score="5" aria-label="5 stars">★</button>
+        </div>
+      </div>
+
+      <label class="field-label">
+        Short Feedback (Optional)
+        <textarea id="rate-comment" rows="3" maxlength="300" placeholder="Share how helpful the session was..."></textarea>
+      </label>
+
+      <div id="rate-error" class="alert-error hidden" role="alert"></div>
+
+      <div class="modal-footer-actions">
+        <button type="button" class="btn btn-secondary" id="cancel-rate-modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit Rating</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/sessions.js') }}"></script>
+{% endblock %}

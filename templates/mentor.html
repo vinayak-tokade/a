@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}SkillSwap — Mentor Desk{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-row">
+      <div>
+        <span class="eyebrow-tag">Module E</span>
+        <h1>Mentor Desk</h1>
+        <p class="section-subtitle">Publish skill offers with open slots, monitor learner bookings sorted by start time, and mark completed sessions to earn credits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container mentor-layout">
+    <!-- Create New Offer Form -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <div>
+          <h2>Create New Skill Offer</h2>
+          <p class="section-subtitle">Posting as <strong>{{ current_member.name }}</strong></p>
+        </div>
+      </div>
+
+      <form id="create-offer-form" class="modal-form">
+        <label class="field-label">
+          Skill Title
+          <input type="text" id="offer-title" required maxlength="80" placeholder="e.g. Python Asyncio &amp; FastAPI" />
+        </label>
+
+        <div class="form-grid-2">
+          <label class="field-label">
+            Category
+            <select id="offer-category" required>
+              {% for cat in categories %}
+              <option value="{{ cat }}">{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="field-label">
+            Level
+            <select id="offer-level" required>
+              {% for lvl in levels %}
+              <option value="{{ lvl }}">{{ lvl }}</option>
+              {% endfor %}
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field-label">
+            Duration
+            <select id="offer-duration" required>
+              {% for dur in durations %}
+              <option value="{{ dur }}">{{ dur }} minutes</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="field-label">
+            Credit Cost (1–5)
+            <input type="number" id="offer-cost" min="1" max="5" value="3" required />
+          </label>
+        </div>
+
+        <label class="field-label">
+          Description
+          <textarea id="offer-desc" rows="3" required maxlength="260" placeholder="Describe what learners will practice in this session..."></textarea>
+        </label>
+
+        <div>
+          <div class="slot-builder-header">
+            <span class="field-label" style="margin: 0;">Available Future Time Slots (UTC)</span>
+            <button type="button" id="add-slot-btn" class="btn btn-secondary btn-sm">+ Add Slot</button>
+          </div>
+          <div id="offer-slots-container" class="offer-slots-container"></div>
+        </div>
+
+        <div id="mentor-form-error" class="alert-error hidden" role="alert"></div>
+
+        <button type="submit" class="btn btn-primary">Publish Skill Offer</button>
+      </form>
+    </div>
+
+    <!-- Mentor Bookings & Offers -->
+    <div class="mentor-right-col">
+      <div class="panel-card" style="margin-bottom: 20px;">
+        <div class="panel-header">
+          <div>
+            <h2>Learner Bookings (Sorted by Start Time)</h2>
+            <p class="section-subtitle">Credits transfer to your wallet only when marked Completed (on or after start time).</p>
+          </div>
+        </div>
+        <div id="mentor-bookings-list" class="sessions-stack">
+          <div class="loading-box">Loading learner bookings...</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2>Your Published Offers</h2>
+            <p class="section-subtitle">Offers currently listed by {{ current_member.name }}</p>
+          </div>
+        </div>
+        <div id="mentor-offers-list" class="mentor-offers-list">
+          <div class="loading-box">Loading your offers...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/mentor.js') }}"></script>
+{% endblock %}

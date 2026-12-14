@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}SkillSwap — Exchange Skills. Grow Together.{% endblock %}</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("skillswap_theme");
+        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('index') }}" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <span>Skill<span class="brand-accent">Swap</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="{{ url_for('index') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="{{ url_for('marketplace') }}" class="nav-link {% if active_page == 'marketplace' %}active{% endif %}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Marketplace</span>
+        </a>
+        <a href="{{ url_for('wallet') }}" class="nav-link {% if active_page == 'wallet' %}active{% endif %}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+          <span>My Wallet</span>
+        </a>
+        <a href="{{ url_for('sessions') }}" class="nav-link {% if active_page == 'sessions' %}active{% endif %}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>My Sessions</span>
+        </a>
+        <a href="{{ url_for('mentor') }}" class="nav-link {% if active_page == 'mentor' %}active{% endif %}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+          </svg>
+          <span>Mentor Desk</span>
+        </a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to Light Mode" title="Toggle Dark / Light Mode">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <div class="notif-wrapper">
+          <button class="icon-btn" id="notif-btn" type="button" aria-label="View notifications" title="Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            {% if recent_txns %}
+            <span class="notif-count">{{ recent_txns|length }}</span>
+            {% endif %}
+          </button>
+
+          <div class="notif-popover hidden" id="notif-popover" role="region" aria-label="Recent account activity">
+            <div class="notif-popover-header">
+              <span>Recent Activity</span>
+              <span class="muted-text" id="notif-member-name">{{ current_member.name }}</span>
+            </div>
+            <div class="notif-list" id="notif-list">
+              {% for txn in recent_txns %}
+              <div class="notif-item">
+                <p>{{ txn.description }} ({{ '+' if txn.amount > 0 else '' }}{{ txn.amount }} cr)</p>
+                <span>{{ txn.txn_type }} • {{ txn.created_at }}</span>
+              </div>
+              {% else %}
+              <div class="notif-item">
+                <p>No recent credit activity yet.</p>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <a href="{{ url_for('wallet') }}" class="credit-pill" title="View Credit Wallet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v10M9 10h6M9 14h6"></path>
+          </svg>
+          <span id="nav-credit-balance">{{ current_member.balance }}</span>
+          <span class="credit-label">Credits</span>
+        </a>
+
+        <div class="profile-dropdown-wrap">
+          <button type="button" class="profile-pill-btn" id="profile-pill-btn" aria-haspopup="true" aria-expanded="false">
+            <span class="member-avatar" id="nav-member-avatar">{{ current_member.name[0] }}</span>
+            <span class="profile-name">{{ current_member.name }}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="profile-menu hidden" id="profile-menu" role="menu">
+            <div class="profile-menu-label">Switch Demo Member</div>
+            {% for member in members %}
+            <button type="button" class="profile-menu-item {% if member.id == current_member.id %}active{% endif %}" data-switch-member="{{ member.id }}">
+              <span>{{ member.name }}</span>
+              <span class="profile-menu-credits">{{ member.balance }} cr</span>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>SkillSwap</strong>
+        <span class="footer-tagline">Teach • Earn • Learn</span>
+      </div>
+      <div class="footer-student">
+        Developed by <strong>Vinayak Tokade</strong> • Roll No: <strong>2601040070</strong>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
